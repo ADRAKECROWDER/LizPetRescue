@@ -11,14 +11,32 @@ namespace LizPetRescue
         Male
     }
 
-    // struct: details for one kitten
-    public struct Kitten
+    // class: uses encapsulation to keep each kitten's details private
+    public class Kitten
     {
-        public string Name;
-        public string Age;
-        public Gender Sex;
-        public string Breed;
-        public string Notes;
+        // private fields: can only be changed inside this class
+        private string name;
+        private string age;
+        private Gender sex;
+        private string breed;
+        private string notes;
+
+        // constructor: sets the details when a kitten is created
+        public Kitten(string name, string age, Gender sex, string breed, string notes)
+        {
+            this.name = name;
+            this.age = age;
+            this.sex = sex;
+            this.breed = breed;
+            this.notes = notes;
+        }
+
+        // public properties: let the form read the details, but not change them
+        public string Name { get { return name; } }
+        public string Age { get { return age; } }
+        public Gender Sex { get { return sex; } }
+        public string Breed { get { return breed; } }
+        public string Notes { get { return notes; } }
     }
 
     public partial class Form1 : Form
@@ -38,23 +56,9 @@ namespace LizPetRescue
         {
             try
             {
-                kittens[0].Name = "Olive";
-                kittens[0].Age = "3 mo";
-                kittens[0].Sex = Gender.Female;
-                kittens[0].Breed = "Domestic Shorthair";
-                kittens[0].Notes = "Sweet, good with kids";
-
-                kittens[1].Name = "Milo";
-                kittens[1].Age = "4 mo";
-                kittens[1].Sex = Gender.Male;
-                kittens[1].Breed = "Tabby Mix";
-                kittens[1].Notes = "Playful, loves feather wands";
-
-                kittens[2].Name = "Cleo";
-                kittens[2].Age = "5 mo";
-                kittens[2].Sex = Gender.Female;
-                kittens[2].Breed = "Calico";
-                kittens[2].Notes = "Curious explorer, gentle";
+                kittens[0] = new Kitten("Olive", "3 mo", Gender.Female, "Domestic Shorthair", "Sweet, good with kids");
+                kittens[1] = new Kitten("Milo", "4 mo", Gender.Male, "Tabby Mix", "Playful, loves feather wands");
+                kittens[2] = new Kitten("Cleo", "5 mo", Gender.Female, "Calico", "Curious explorer, gentle");
 
                 lblOliveName.Text = kittens[0].Name;
                 lblMiloName.Text = kittens[1].Name;
