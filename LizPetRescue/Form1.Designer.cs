@@ -57,6 +57,7 @@
             lblAddress = new Label();
             txtAddress = new TextBox();
             btnSubmit = new Button();
+            btnViewInquiries = new Button();
             ((System.ComponentModel.ISupportInitialize)picOlive).BeginInit();
             ((System.ComponentModel.ISupportInitialize)picMilo).BeginInit();
             ((System.ComponentModel.ISupportInitialize)picCleo).BeginInit();
@@ -368,7 +369,7 @@
             btnSubmit.FlatAppearance.MouseOverBackColor = Color.FromArgb(164, 122, 93);
             btnSubmit.FlatStyle = FlatStyle.Flat;
             btnSubmit.ForeColor = Color.White;
-            btnSubmit.Location = new Point(986, 786);
+            btnSubmit.Location = new Point(780, 784);
             btnSubmit.Name = "btnSubmit";
             btnSubmit.Size = new Size(94, 36);
             btnSubmit.TabIndex = 28;
@@ -376,12 +377,28 @@
             btnSubmit.UseVisualStyleBackColor = false;
             btnSubmit.Click += btnSubmit_Click;
             // 
+            // btnViewInquiries
+            // 
+            btnViewInquiries.BackColor = Color.FromArgb(181, 139, 107);
+            btnViewInquiries.FlatAppearance.BorderSize = 0;
+            btnViewInquiries.FlatAppearance.MouseOverBackColor = Color.FromArgb(164, 122, 93);
+            btnViewInquiries.FlatStyle = FlatStyle.Flat;
+            btnViewInquiries.ForeColor = Color.White;
+            btnViewInquiries.Location = new Point(909, 784);
+            btnViewInquiries.Name = "btnViewInquiries";
+            btnViewInquiries.Size = new Size(169, 36);
+            btnViewInquiries.TabIndex = 29;
+            btnViewInquiries.Text = "View Inquiries";
+            btnViewInquiries.UseVisualStyleBackColor = false;
+            btnViewInquiries.Click += btnViewInquiries_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(10F, 23F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(244, 238, 233);
-            ClientSize = new Size(1128, 933);
+            ClientSize = new Size(1132, 919);
+            Controls.Add(btnViewInquiries);
             Controls.Add(btnSubmit);
             Controls.Add(txtAddress);
             Controls.Add(lblAddress);
@@ -454,5 +471,6 @@
         private Label lblAddress;
         private TextBox txtAddress;
         private Button btnSubmit;
+        private Button btnViewInquiries;
     }
 }

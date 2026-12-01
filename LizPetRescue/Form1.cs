@@ -4,41 +4,6 @@ using System.Windows.Forms;
 
 namespace LizPetRescue
 {
-    // enum: gender options for a kitten
-    public enum Gender
-    {
-        Female,
-        Male
-    }
-
-    // class: uses encapsulation to keep each kitten's details private
-    public class Kitten
-    {
-        // private fields: can only be changed inside this class
-        private string name;
-        private string age;
-        private Gender sex;
-        private string breed;
-        private string notes;
-
-        // constructor: sets the details when a kitten is created
-        public Kitten(string name, string age, Gender sex, string breed, string notes)
-        {
-            this.name = name;
-            this.age = age;
-            this.sex = sex;
-            this.breed = breed;
-            this.notes = notes;
-        }
-
-        // public properties: let the form read the details, but not change them
-        public string Name { get { return name; } }
-        public string Age { get { return age; } }
-        public Gender Sex { get { return sex; } }
-        public string Breed { get { return breed; } }
-        public string Notes { get { return notes; } }
-    }
-
     public partial class Form1 : Form
     {
         // array: the three kittens available for adoption
@@ -67,6 +32,10 @@ namespace LizPetRescue
                 lblOliveDetails.Text = GetDetails(kittens[0]);
                 lblMiloDetails.Text = GetDetails(kittens[1]);
                 lblCleoDetails.Text = GetDetails(kittens[2]);
+
+                // database: creates the database file and table if they don't exist yet
+                using var db = new AdoptionContext();
+                db.Database.EnsureCreated();
             }
             catch (Exception ex)
             {
@@ -159,6 +128,19 @@ namespace LizPetRescue
                     petNames += kitten.Name + "  ";
                 }
 
+                // database: saves the inquiry as a new row
+                using var db = new AdoptionContext();
+                db.Inquiries.Add(new Inquiry
+                {
+                    Name = txtName.Text,
+                    Age = age,
+                    Phone = txtPhone.Text,
+                    Email = txtEmail.Text,
+                    Address = txtAddress.Text,
+                    Pets = petNames.Trim()
+                });
+                db.SaveChanges();
+
                 MessageBox.Show("Thank you for your interest, " + txtName.Text + "!\n\nPets: " + petNames + "\n\nWe will be in touch.");
 
                 interestedKittens.Clear();
@@ -172,6 +154,34 @@ namespace LizPetRescue
             catch (Exception ex)
             {
                 MessageBox.Show("Please check your entries. Age must be a number.\n\n" + ex.Message);
+            }
+        }
+
+        // database: reads all saved inquiries and shows them
+        private void btnViewInquiries_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                using var db = new AdoptionContext();
+                List<Inquiry> inquiries = db.Inquiries.ToList();
+
+                if (inquiries.Count == 0)
+                {
+                    MessageBox.Show("No inquiries have been saved yet.");
+                    return;
+                }
+
+                string message = "";
+                foreach (Inquiry inquiry in inquiries)
+                {
+                    message += $"{inquiry.Id}. {inquiry.Name}, age {inquiry.Age} - Pets: {inquiry.Pets}\n";
+                }
+
+                MessageBox.Show(message, "Saved Inquiries");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error: " + ex.Message);
             }
         }
 
